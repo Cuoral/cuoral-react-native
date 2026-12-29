@@ -19,6 +19,8 @@ import { WebView } from 'react-native-webview';
  * @param {string} [props.firstName] - Optional: User's first name.
  * @param {string} [props.lastName] - Optional: User's last name.
  * @param {string} [props.email] - Optional: User's email.
+ * @param {string} [props.userToken] - Optional: Token your server signs with your Cuoral
+ *   identity secret for a signed-in user. Shows their tickets and past chats.
  * @param {boolean} [props.showWidget=true] - Optional: Whether the widget should be rendered. Defaults to true.
  */
 const CuoralWidget = ({
@@ -26,6 +28,7 @@ const CuoralWidget = ({
   firstName,
   lastName,
   email,
+  userToken,
   showWidget = true,
 }) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -56,7 +59,12 @@ const CuoralWidget = ({
     if (firstName) params.append('first_name', firstName);
     if (lastName) params.append('last_name', lastName);
 
-    return `${baseUrl}?${params.toString()}`;
+    // The token goes in the URL fragment, which never leaves the device.
+    const fragment = userToken
+      ? `#user_token=${encodeURIComponent(userToken)}`
+      : '';
+
+    return `${baseUrl}?${params.toString()}${fragment}`;
   };
 
   const cuoralUri = getCuoralUri();
