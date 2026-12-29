@@ -33,6 +33,7 @@
     "!**/.*"
   ],
   "scripts": {
+    "example": "yarn workspace cuoral-react-native-example",
     "build": "yarn clean && yarn tsc && yarn copy:js",
     "copy:js": "cpx \"src/**/*.{js,jsx}\" lib/module",
     "clean": "del-cli lib",
