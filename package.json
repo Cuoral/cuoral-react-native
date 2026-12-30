@@ -1,6 +1,6 @@
 {
   "name": "cuoral-react-native",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Cuoral react native customer interaction SDK",
   "main": "lib/module/index.jsx",
   "types": "./lib/typescript/src/index.d.ts",
