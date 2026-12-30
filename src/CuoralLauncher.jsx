@@ -23,6 +23,8 @@ const { width, height } = Dimensions.get('window');
  * @param {string} [props.email] - Optional: User's email to pre-fill in Cuoral.
  * @param {string} [props.firstName] - Optional: User's first name to pre-fill in Cuoral.
  * @param {string} [props.lastName] - Optional: User's last name to pre-fill in Cuoral.
+ * @param {string} [props.userToken] - Optional: Token your server signs with your Cuoral
+ *   identity secret for a signed-in user. Shows their tickets and past chats.
  * @param {string} [props.backgroundColor='#2196F3'] - Optional: Background color of the FAB. Defaults to blueAccent.
  * @param {React.ReactNode} [props.icon] - Optional: Icon element to display on the FAB. Defaults to a chat icon.
  * @param {boolean} [props.isVisible=true] - Optional: Whether the FAB is visible. Defaults to true.
@@ -33,6 +35,7 @@ const CuoralLauncher = ({
   email,
   firstName,
   lastName,
+  userToken,
   backgroundColor = '#2196F3', // Default to Material blueAccent
   icon = <Text style={{ color: 'white', fontSize: 24 }}>💬</Text>, // Default chat emoji icon
   isVisible = true,
@@ -100,6 +103,7 @@ const CuoralLauncher = ({
                   email={email}
                   firstName={firstName}
                   lastName={lastName}
+                  userToken={userToken}
                   showWidget={true} // Always true when inside the modal
                 />
 

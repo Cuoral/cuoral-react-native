@@ -106,10 +106,36 @@ export default App;
 | `email`           | `string?`         | `undefined`            | Optional: User's email address to pre-fill in the Cuoral chat.                      |
 | `firstName`       | `string?`         | `undefined`            | Optional: User's first name to pre-fill in the Cuoral chat.                         |
 | `lastName`        | `string?`         | `undefined`            | Optional: User's last name to pre-fill in the Cuoral chat.                          |
+| `userToken`       | `string?`         | `undefined`            | Optional: Token your server signs for a signed-in user. Shows their tickets and past chats. |
 | `backgroundColor` | `string`          | `#2196F3`              | Optional: FAB background color (any valid CSS color string).                        |
 | `icon`            | `React.ReactNode` | 💬 (`<Text>💬</Text>`) | Optional: The icon component to display on the FAB.                                 |
 | `isVisible`       | `boolean`         | `true`                 | Optional: Controls FAB visibility.                                                  |
 | `position`        | `string`          | `'bottomRight'`        | Optional: FAB position: `'bottomRight'`, `'topRight'`, `'topLeft'`, `'bottomLeft'`. |
+
+---
+
+## 🔐 Signed-in users
+
+Tickets, and past chats from other devices, show only to users your app has signed in. To prove a user is signed in:
+
+1. In the Cuoral dashboard, go to **Developer → Identity verification** and create your identity secret. Keep it on your server only.
+2. On your server, sign a short-lived token (HS256) with the user's email, using that secret:
+
+   ```js
+   const jwt = require('jsonwebtoken');
+   const userToken = jwt.sign({ email: user.email }, process.env.CUORAL_IDENTITY_SECRET, {
+     algorithm: 'HS256',
+     expiresIn: '1h',
+   });
+   ```
+
+3. Send the token to your app after sign-in and pass it with the same email:
+
+   ```tsx
+   <CuoralLauncher publicKey={YOUR_PUBLIC_KEY} email={user.email} userToken={userToken} />
+   ```
+
+On sign-out, stop passing `userToken`. Without a valid token the chat still works, but the Tickets tab is hidden and past chats are limited to this device.
 
 ---
 
